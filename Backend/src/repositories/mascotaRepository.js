@@ -10,6 +10,7 @@ const SELECT_MASCOTA = `
     fecha_nacimiento,
     sexo,
     peso,
+    velocidad,
     observaciones
   FROM MASCOTA
 `;
@@ -30,8 +31,8 @@ async function findById(id) {
 async function create(mascota) {
   const result = await database.query(
     `INSERT INTO MASCOTA
-      (id_dueno, nombre, especie, raza, fecha_nacimiento, sexo, peso, observaciones)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      (id_dueno, nombre, especie, raza, fecha_nacimiento, sexo, peso, velocidad, observaciones)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       mascota.id_dueno,
       mascota.nombre,
@@ -40,6 +41,7 @@ async function create(mascota) {
       mascota.fecha_nacimiento,
       mascota.sexo,
       mascota.peso,
+      mascota.velocidad,
       mascota.observaciones
     ]
   );
@@ -57,6 +59,7 @@ async function update(id, mascota) {
          fecha_nacimiento = ?,
          sexo = ?,
          peso = ?,
+         velocidad = ?,
          observaciones = ?
      WHERE id_mascota = ?`,
     [
@@ -67,6 +70,7 @@ async function update(id, mascota) {
       mascota.fecha_nacimiento,
       mascota.sexo,
       mascota.peso,
+      mascota.velocidad,
       mascota.observaciones,
       id
     ]

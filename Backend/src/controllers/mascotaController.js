@@ -95,6 +95,7 @@ function validateMascota(body) {
       raza: optionalText(body.raza),
       fecha_nacimiento: body.fecha_nacimiento || null,
       sexo: optionalText(body.sexo),
+      velocidad: optionalText(body.velocidad),
       peso: body.peso === undefined || body.peso === null || body.peso === ''
         ? null
         : Number(body.peso),

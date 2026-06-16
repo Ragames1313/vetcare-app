@@ -468,6 +468,7 @@ async function initMascotaDetail() {
         <div><dt>ID dueño</dt><dd>${escapeHtml(mascota.id_dueno)}</dd></div>
         <div><dt>Fecha nacimiento</dt><dd>${escapeHtml(mascota.fecha_nacimiento ? formatDate(mascota.fecha_nacimiento) : 'Sin fecha')}</dd></div>
         <div><dt>Peso</dt><dd>${escapeHtml(mascota.peso !== null && mascota.peso !== undefined && mascota.peso !== '' ? `${mascota.peso} kg` : 'Sin peso')}</dd></div>
+        <div><dt>Velocidad</dt><dd>${escapeHtml(mascota.velocidad !== null && mascota.velocidad !== undefined && mascota.velocidad !== '' ? `${mascota.velocidad}` : 'Sin velocidad')}</dd></div>
       `;
     }
 
@@ -513,6 +514,7 @@ async function initMascotaForm(mode) {
     fecha_nacimiento: qs('input[name="fecha_nacimiento"]', form),
     sexo: qs('select[name="sexo"]', form),
     peso: qs('input[name="peso"]', form),
+    velocidad: qs('input[name="velocidad"]', form),
     observaciones: qs('textarea[name="observaciones"]', form)
   };
 
@@ -536,6 +538,7 @@ async function initMascotaForm(mode) {
       fields.fecha_nacimiento.value = toDateInputValue(mascota.fecha_nacimiento);
       fields.sexo.value = normalize(mascota.sexo);
       fields.peso.value = mascota.peso ?? '';
+      fields.velocidad.value = mascota.velocidad ?? '';
       fields.observaciones.value = mascota.observaciones ?? '';
       setNavTitle('mascotas', 'edit', `Editar ${mascota.nombre}`);
       setMessage('info', 'Revisa los datos y guarda los cambios.');
@@ -567,6 +570,7 @@ async function initMascotaForm(mode) {
       fecha_nacimiento: normalize(fields.fecha_nacimiento.value) || null,
       sexo: normalize(fields.sexo.value) || null,
       peso: normalize(fields.peso.value) === '' ? null : Number(fields.peso.value),
+      velocidad: normalize(fields.velocidad.value) === '' ? null : Number(fields.velocidad.value),
       observaciones: normalize(fields.observaciones.value) || null
     };
 
