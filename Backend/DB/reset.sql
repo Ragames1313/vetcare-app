@@ -33,6 +33,7 @@ CREATE TABLE MASCOTA (
   fecha_nacimiento DATE,
   sexo VARCHAR(20),
   peso DECIMAL(6,2),
+  velocidad DECIMAL(3,2),
   observaciones TEXT,
   PRIMARY KEY (id_mascota),
   CONSTRAINT fk_mascota_dueno
